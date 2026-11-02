@@ -1,6 +1,6 @@
 ---
 const IS_REGISTRATION_CLOSED = true;
-const ENABLE_TESTER_BYPASS = true;
+const ENABLE_TESTER_BYPASS = false;
 const TESTER_BYPASS_CODE = "supernova";
 const BKASH_NUMBER = "+8801781310831";
 const MEMBERSHIP_FEE = 100;
@@ -47,7 +47,7 @@ const MEMBERSHIP_FEE = 100;
         </div>
 
         {IS_REGISTRATION_CLOSED && (
-            <div id="mClosedNotice" class="hidden text-center p-8 bg-amber-500/10 border border-amber-500/30 rounded-2xl space-y-4 relative z-10">
+            <div id="mClosedNotice" class="text-center p-8 bg-amber-500/10 border border-amber-500/30 rounded-2xl space-y-4 relative z-10">
                 <div class="w-14 h-14 bg-amber-500 text-slate-950 rounded-full flex items-center justify-center mx-auto text-2xl font-bold shadow-lg shadow-amber-500/40">
                     <i class="fa-solid fa-lock"></i>
                 </div>
