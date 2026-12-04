@@ -5,7 +5,8 @@ import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
-  output: "server",
+  // Pages are static by default; the membership API opts into on-demand rendering.
+  output: "static",
   integrations: [tailwind()],
   site: "http://ccpac.vercel.app",
   adapter: vercel({

@@ -12,11 +12,18 @@
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
+    let resizeTimer;
     window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      initElements();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        initElements();
+        if (reduceMotion) renderFrame();
+      }, 150);
     });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Star Class
     class Star {
@@ -184,7 +191,11 @@
     }
 
     // Main Render Loop
-    function animate() {
+    const FRAME_INTERVAL = 1000 / 30;
+    let lastFrameTime = 0;
+    let animationFrameId = 0;
+
+    function renderFrame() {
       ctx.clearRect(0, 0, width, height);
 
       // Render Constellations
@@ -207,10 +218,30 @@
         ss.update();
         ss.draw();
       });
-
-      requestAnimationFrame(animate);
     }
 
-    animate();
+    function animate(timestamp) {
+      animationFrameId = requestAnimationFrame(animate);
+
+      // Pause when the tab is hidden and cap the frame rate to keep CPU/GPU use low
+      if (document.hidden || timestamp - lastFrameTime < FRAME_INTERVAL) return;
+      lastFrameTime = timestamp;
+      renderFrame();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrameId);
+      } else if (!reduceMotion) {
+        animationFrameId = requestAnimationFrame(animate);
+      }
+    });
+
+    // Users who prefer reduced motion get a single static starfield instead of a loop
+    if (reduceMotion) {
+      renderFrame();
+    } else {
+      animate(0);
+    }
   })();
 </script>
