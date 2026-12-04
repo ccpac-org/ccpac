@@ -252,22 +252,4 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     <!-- Professional Footer (Matched with Home Page) -->
     
 
-    <!-- JavaScript for Membership Form -->
-    <script is:inline>
-        // Toggle Membership Form Visibility
-        function toggleMembershipForm() {
-            const formModal = document.getElementById('membership-registration');
-            const isHidden = formModal.classList.contains('hidden');
-            
-            if (isHidden) {
-                formModal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
-            } else {
-                formModal.classList.add('hidden');
-                document.body.style.overflow = 'auto';
-            }
-        }
-
-    </script>
-
 </BaseLayout>

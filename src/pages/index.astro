@@ -147,11 +147,11 @@ import { updatesData } from '../data/updates';
         </div>
 
         <div class="flex overflow-x-auto space-x-6 pb-4 no-scrollbar snap-x">
-            {Object.entries(updatesData).map(([id, item]) => (
-                <div onclick={`openUpdateModal('${id}')`} class="min-w-[320px] sm:min-w-[360px] max-w-[380px] snap-start glass-card rounded-2xl border border-slate-800 overflow-hidden shadow-xl hover-glow flex flex-col justify-between group cursor-pointer">
+            {updatesData.map((item) => (
+                <div onclick={`openUpdateModal('${item.id}')`} class="min-w-[320px] sm:min-w-[360px] max-w-[380px] snap-start glass-card rounded-2xl border border-slate-800 overflow-hidden shadow-xl hover-glow flex flex-col justify-between group cursor-pointer">
                     <div>
                         <div class="relative h-48 w-full bg-[#0f172a] overflow-hidden flex items-center justify-center">
-                            <img src={item.images[0]} alt={item.title} class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            <img src={item.images[0]} alt={item.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                             <span class="absolute top-3 left-3 bg-slate-950/80 px-3 py-1 rounded-lg text-[10px] text-cyan-400 font-bold border border-slate-800">
                                 {item.tag}
                             </span>

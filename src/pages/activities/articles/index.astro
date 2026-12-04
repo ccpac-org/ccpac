@@ -96,10 +96,10 @@ import { articlesData } from '../../../data/articles';
     </section>
 
     <!-- Submit Article Google Form Modal -->
-    <div id="submit-article-modal" class="modal fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="glass-card max-w-4xl w-full h-[90vh] rounded-3xl border border-slate-800 shadow-2xl p-4 md:p-6 relative flex flex-col space-y-4">
+    <dialog id="submit-article-modal" closedby="any" aria-labelledby="submit-article-title" class="modal glass-card max-w-4xl h-[90vh] overflow-y-auto no-scrollbar rounded-3xl border border-slate-800 shadow-2xl p-4 md:p-6">
+        <div class="flex h-full flex-col space-y-4">
             <!-- Close Button -->
-            <button onclick="closeSubmitArticleModal()" class="absolute top-4 right-4 bg-slate-900 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 w-10 h-10 rounded-full flex items-center justify-center transition border border-slate-700 shadow-lg z-10 cursor-pointer">
+            <button type="button" onclick="closeSubmitArticleModal()" aria-label="Close article submission" class="absolute top-4 right-4 bg-slate-900 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 w-10 h-10 rounded-full flex items-center justify-center transition border border-slate-700 shadow-lg z-10 cursor-pointer">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
@@ -108,7 +108,7 @@ import { articlesData } from '../../../data/articles';
                 <span class="px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-full text-xs font-bold uppercase tracking-wider font-poppins">
                     CCPAC Article Submission
                 </span>
-                <h2 class="text-xl md:text-2xl font-extrabold font-poppins text-slate-100">Submit Your Article</h2>
+                <h2 id="submit-article-title" class="text-xl md:text-2xl font-extrabold font-poppins text-slate-100">Submit Your Article</h2>
             </div>
 
             <!-- Embedded Google Form Container -->
@@ -128,7 +128,7 @@ import { articlesData } from '../../../data/articles';
                 </iframe>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <script is:inline>
         let isFormLoaded = false;
@@ -137,10 +137,7 @@ import { articlesData } from '../../../data/articles';
             const modal = document.getElementById('submit-article-modal');
             const iframe = document.getElementById('submit-article-iframe');
 
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
+            modal?.showModal();
 
             // Lazy-load iframe source on first modal open
             if (iframe && !isFormLoaded) {
@@ -153,19 +150,8 @@ import { articlesData } from '../../../data/articles';
         }
 
         function closeSubmitArticleModal() {
-            const modal = document.getElementById('submit-article-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
+            document.getElementById('submit-article-modal')?.close();
         }
-
-        // Close on backdrop click
-        document.getElementById('submit-article-modal')?.addEventListener('click', function (e) {
-            if (e.target === this) {
-                closeSubmitArticleModal();
-            }
-        });
     </script>
 
 </BaseLayout>

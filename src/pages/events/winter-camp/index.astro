@@ -218,8 +218,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     </section>
 
     <!-- Lightbox Modal for Instructor Photo View -->
-    <div id="lightboxModal" class="modal fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4">
-        <div class="glass-card max-w-md w-full rounded-3xl border border-slate-800 shadow-2xl p-6 relative space-y-6 text-center">
+    <dialog id="lightboxModal" closedby="any" aria-labelledby="lightboxName" class="modal glass-card max-w-md overflow-y-auto no-scrollbar rounded-3xl border border-slate-800 shadow-2xl p-6 text-center backdrop:bg-slate-950/90">
+        <div class="space-y-6">
             <button onclick="closeLightbox()" class="absolute top-4 right-4 bg-slate-900 hover:bg-cyan-500 hover:text-slate-950 text-slate-300 w-10 h-10 rounded-full flex items-center justify-center transition border border-slate-700 shadow-lg z-20 cursor-pointer" title="Close Lightbox">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
@@ -235,7 +235,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
                 Close
             </button>
         </div>
-    </div>
+    </dialog>
 
     <!-- Professional Popup Membership Registration Modal -->
     
@@ -243,32 +243,18 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     <!-- Professional Footer -->
     
 
-    <!-- JavaScript for Form Toggle & Lightbox -->
+    <!-- JavaScript for Lightbox -->
     <script is:inline>
         function openLightbox(imgSrc, name, role, indexText) {
             document.getElementById('lightboxImg').src = imgSrc;
             document.getElementById('lightboxName').textContent = name;
             document.getElementById('lightboxRole').textContent = role;
             document.getElementById('lightboxIndex').textContent = indexText;
-            document.getElementById('lightboxModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+            document.getElementById('lightboxModal').showModal();
         }
 
         function closeLightbox() {
-            document.getElementById('lightboxModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-
-        function toggleMembershipForm() {
-            const formModal = document.getElementById('membership-registration');
-            const isHidden = formModal.classList.contains('hidden');
-            if (isHidden) {
-                formModal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
-            } else {
-                formModal.classList.add('hidden');
-                document.body.style.overflow = 'auto';
-            }
+            document.getElementById('lightboxModal').close();
         }
 
     </script>

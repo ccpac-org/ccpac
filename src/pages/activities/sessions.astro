@@ -1,5 +1,35 @@
 ---
+import PhotoGallery from '@/components/PhotoGallery.astro';
+import { astronomyWorkshopUpdate, openingPhysicsUpdate, solarObservationUpdate } from '@/data/updates';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const sessions2026 = [
+    {
+        update: astronomyWorkshopUpdate,
+        coverImage: '/images/telesesh0.jpg',
+        number: 2,
+        date: '08-10-2026',
+        instructor: 'EcoAstroBD',
+        instructorLabel: 'Led by:',
+        relatedHref: `/events#${solarObservationUpdate.id}`,
+    },
+    {
+        update: openingPhysicsUpdate,
+        coverImage: '/images/soumyanandy0.jpg',
+        number: 1,
+        date: '06-10-2026',
+        instructor: 'Soumya Nandy',
+        instructorLabel: 'Instructor:',
+        affiliation: {
+            program: 'Civil Engineering, BUET ’25',
+            formerCollege: 'Ex-Chittagong College ’25',
+        },
+    },
+];
+
+const fayazImages = Array.from({ length: 13 }, (_, index) => `/images/f${index + 1}.jpeg`);
+const jewelImages = Array.from({ length: 7 }, (_, index) => `/images/j${index + 1}.jpeg`);
+const srishtiImages = Array.from({ length: 8 }, (_, index) => `/images/s${index + 1}.jpeg`);
 ---
 
 <BaseLayout title="Sessions - CCPAC | Chittagong College Physics & Astronomy Club" activePage="explore">
@@ -57,26 +87,50 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
             <p class="text-slate-400 text-sm font-sans">Explore our session archives and details</p>
         </div>
 
+        {sessions2026.map(({ update, coverImage, number, date, instructor, instructorLabel, affiliation, relatedHref }, index) => (
+            <article id={update.id} class="glass-card p-6 sm:p-10 rounded-3xl border border-slate-800/80 shadow-2xl glow-box scroll-mt-24">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class:list={['lg:col-span-5', index % 2 === 1 && 'lg:order-2']}>
+                        <PhotoGallery images={[coverImage, ...update.images]} title={update.title} />
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-wrap gap-2 items-center">
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold uppercase font-poppins">
+                                <i class="fa-regular fa-calendar mr-1" aria-hidden="true"></i> Session: {number} ({date})
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase font-poppins">
+                                {update.tag}
+                            </span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-black text-white font-poppins">{update.title}</h3>
+                        <div class="space-y-3 text-sm text-slate-300 bg-slate-950/60 p-5 rounded-2xl border border-slate-800/80 font-sans">
+                            <div class="flex flex-wrap items-start gap-x-3 gap-y-1 sm:flex-nowrap">
+                                <span class="text-cyan-400 font-bold min-w-[110px]"><i class="fa-solid fa-chalkboard-user mr-1.5" aria-hidden="true"></i> {instructorLabel}</span>
+                                <span class="text-white font-semibold">{instructor}</span>
+                            </div>
+                            {affiliation && (
+                                <div class="flex flex-wrap items-start gap-x-3 gap-y-1 sm:flex-nowrap">
+                                    <span class="text-cyan-400 font-bold min-w-[110px]"><i class="fa-solid fa-graduation-cap mr-1.5" aria-hidden="true"></i> Affiliation:</span>
+                                    <span>{affiliation.program} <span class="text-slate-400">({affiliation.formerCollege})</span></span>
+                                </div>
+                            )}
+                        </div>
+                        {relatedHref && (
+                            <a href={relatedHref} class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition">
+                                View the solar observation recap <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        )}
+                    </div>
+                </div>
+            </article>
+        ))}
+
         <!-- Session 3: Ahnaf Fayaz (Swapped: Image Left, Text Right) -->
         <div class="glass-card p-8 sm:p-10 rounded-3xl border border-slate-800/80 shadow-2xl glow-box">
             <div class="grid lg:grid-cols-12 gap-8 items-center">
                 <!-- Image Column (Left) -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="relative group flex justify-center items-center bg-slate-950/40 p-4 rounded-2xl border border-slate-800/80">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-2xl blur-lg opacity-30 group-hover:opacity-60 transition duration-500"></div>
-                        <!-- f0 হলো মূল ১ নম্বর ছবি, বাদ দিয়ে f1 থেকে শুরু (f1 থেকে f13 মোট ১৩টি ছবি) -->
-                        <img id="fayazImage" src="/images/f1.jpeg" alt="Mechanics Problems: A Casual Deep Dive" class="relative max-w-full max-h-[450px] w-auto h-auto object-contain rounded-xl border border-cyan-500/30 shadow-xl crisp-img">
-                    </div>
-                    <!-- Image Navigation Gallery Controls -->
-                    <div class="flex items-center justify-between bg-slate-950/60 px-4 py-2 rounded-xl border border-slate-800/80 text-xs">
-                        <button onclick="prevFayazImage()" class="px-3 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/30 transition cursor-pointer">
-                            <i class="fa-solid fa-chevron-left mr-1"></i> Prev
-                        </button>
-                        <span id="fayazImageCounter" class="text-slate-300 font-semibold font-poppins">Photo 1 of 13</span>
-                        <button onclick="nextFayazImage()" class="px-3 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/30 transition cursor-pointer">
-                            Next <i class="fa-solid fa-chevron-right ml-1"></i>
-                        </button>
-                    </div>
+                <div class="lg:col-span-5">
+                    <PhotoGallery images={fayazImages} title="Mechanics Problems: A Casual Deep Dive" />
                 </div>
 
                 <!-- Text Column (Right) -->
@@ -140,21 +194,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
                         </div>
                     </div>
                 </div>
-                <div class="lg:col-span-5 space-y-4 order-1 lg:order-2">
-                    <div class="relative group flex justify-center items-center bg-slate-950/40 p-4 rounded-2xl border border-slate-800/80">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-2xl blur-lg opacity-30 group-hover:opacity-60 transition duration-500"></div>
-                        <img id="jewelImage" src="/images/j1.jpeg" alt="Particles in Nuclear Physics" class="relative max-w-full max-h-[450px] w-auto h-auto object-contain rounded-xl border border-cyan-500/30 shadow-xl crisp-img">
-                    </div>
-                    <!-- Image Navigation Gallery Controls for Jewel -->
-                    <div class="flex items-center justify-between bg-slate-950/60 px-4 py-2 rounded-xl border border-slate-800/80 text-xs">
-                        <button onclick="prevJewelImage()" class="px-3 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/30 transition cursor-pointer">
-                            <i class="fa-solid fa-chevron-left mr-1"></i> Prev
-                        </button>
-                        <span id="jewelImageCounter" class="text-slate-300 font-semibold font-poppins">Photo 1 of 7</span>
-                        <button onclick="nextJewelImage()" class="px-3 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/30 transition cursor-pointer">
-                            Next <i class="fa-solid fa-chevron-right ml-1"></i>
-                        </button>
-                    </div>
+                <div class="lg:col-span-5 order-1 lg:order-2">
+                    <PhotoGallery images={jewelImages} title="Particles in Nuclear Physics" />
                 </div>
             </div>
         </div>
@@ -162,21 +203,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         <!-- Session 1: Srishti Bhattacharjee Ichchha -->
         <div class="glass-card p-8 sm:p-10 rounded-3xl border border-slate-800/80 shadow-2xl glow-box">
             <div class="grid lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="relative group flex justify-center items-center bg-slate-950/40 p-4 rounded-2xl border border-slate-800/80">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-2xl blur-lg opacity-30 group-hover:opacity-60 transition duration-500"></div>
-                        <img id="srishtiImage" src="/images/s1.jpeg" alt="Celestial Mechanics" class="relative max-w-full max-h-[450px] w-auto h-auto object-contain rounded-xl border border-cyan-500/30 shadow-xl crisp-img">
-                    </div>
-                    <!-- Image Navigation Gallery Controls -->
-                    <div class="flex items-center justify-between bg-slate-950/60 px-4 py-2 rounded-xl border border-slate-800/80 text-xs">
-                        <button onclick="prevSrishtiImage()" class="px-3 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/30 transition cursor-pointer">
-                            <i class="fa-solid fa-chevron-left mr-1"></i> Prev
-                        </button>
-                        <span id="srishtiImageCounter" class="text-slate-300 font-semibold font-poppins">Photo 1 of 8</span>
-                        <button onclick="nextSrishtiImage()" class="px-3 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/30 transition cursor-pointer">
-                            Next <i class="fa-solid fa-chevron-right ml-1"></i>
-                        </button>
-                    </div>
+                <div class="lg:col-span-5">
+                    <PhotoGallery images={srishtiImages} title="Celestial Mechanics" />
                 </div>
                 <div class="lg:col-span-7 space-y-4">
                     <div class="flex flex-wrap gap-2 items-center">
@@ -215,117 +243,5 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
     <!-- Professional Footer -->
     
-
-    <!-- JavaScript for Membership Form & Image Gallery Sliders -->
-    <script is:inline>
-        // Fayaz's Session Gallery Images (f1 to f13 - Total 13 images)
-        const fayazImages = [
-            "/images/f1.jpeg",
-            "/images/f2.jpeg",
-            "/images/f3.jpeg",
-            "/images/f4.jpeg",
-            "/images/f5.jpeg",
-            "/images/f6.jpeg",
-            "/images/f7.jpeg",
-            "/images/f8.jpeg",
-            "/images/f9.jpeg",
-            "/images/f10.jpeg",
-            "/images/f11.jpeg",
-            "/images/f12.jpeg",
-            "/images/f13.jpeg"
-        ];
-        let currentFayazIndex = 0;
-
-        function updateFayazGallery() {
-            const imgElement = document.getElementById('fayazImage');
-            const counterElement = document.getElementById('fayazImageCounter');
-            imgElement.src = fayazImages[currentFayazIndex];
-            counterElement.textContent = `Photo ${currentFayazIndex + 1} of ${fayazImages.length}`;
-        }
-
-        function nextFayazImage() {
-            currentFayazIndex = (currentFayazIndex + 1) % fayazImages.length;
-            updateFayazGallery();
-        }
-
-        function prevFayazImage() {
-            currentFayazIndex = (currentFayazIndex - 1 + fayazImages.length) % fayazImages.length;
-            updateFayazGallery();
-        }
-
-        // Jewel's Session Gallery Images (j1 to j7)
-        const jewelImages = [
-            "/images/j1.jpeg",
-            "/images/j2.jpeg",
-            "/images/j3.jpeg",
-            "/images/j4.jpeg",
-            "/images/j5.jpeg",
-            "/images/j6.jpeg",
-            "/images/j7.jpeg"
-        ];
-        let currentJewelIndex = 0;
-
-        function updateJewelGallery() {
-            const imgElement = document.getElementById('jewelImage');
-            const counterElement = document.getElementById('jewelImageCounter');
-            imgElement.src = jewelImages[currentJewelIndex];
-            counterElement.textContent = `Photo ${currentJewelIndex + 1} of ${jewelImages.length}`;
-        }
-
-        function nextJewelImage() {
-            currentJewelIndex = (currentJewelIndex + 1) % jewelImages.length;
-            updateJewelGallery();
-        }
-
-        function prevJewelImage() {
-            currentJewelIndex = (currentJewelIndex - 1 + jewelImages.length) % jewelImages.length;
-            updateJewelGallery();
-        }
-
-        // Srishti's Session Gallery Images (s1 to s8)
-        const srishtiImages = [
-            "/images/s1.jpeg",
-            "/images/s2.jpeg",
-            "/images/s3.jpeg",
-            "/images/s4.jpeg",
-            "/images/s5.jpeg",
-            "/images/s6.jpeg",
-            "/images/s7.jpeg",
-            "/images/s8.jpeg"
-        ];
-        let currentSrishtiIndex = 0;
-
-        function updateSrishtiGallery() {
-            const imgElement = document.getElementById('srishtiImage');
-            const counterElement = document.getElementById('srishtiImageCounter');
-            imgElement.src = srishtiImages[currentSrishtiIndex];
-            counterElement.textContent = `Photo ${currentSrishtiIndex + 1} of ${srishtiImages.length}`;
-        }
-
-        function nextSrishtiImage() {
-            currentSrishtiIndex = (currentSrishtiIndex + 1) % srishtiImages.length;
-            updateSrishtiGallery();
-        }
-
-        function prevSrishtiImage() {
-            currentSrishtiIndex = (currentSrishtiIndex - 1 + srishtiImages.length) % srishtiImages.length;
-            updateSrishtiGallery();
-        }
-
-        // Toggle Membership Form Visibility
-        function toggleMembershipForm() {
-            const formModal = document.getElementById('membership-registration');
-            const isHidden = formModal.classList.contains('hidden');
-            
-            if (isHidden) {
-                formModal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
-            } else {
-                formModal.classList.add('hidden');
-                document.body.style.overflow = 'auto';
-            }
-        }
-
-    </script>
 
 </BaseLayout>

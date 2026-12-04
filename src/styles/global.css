@@ -15,6 +15,21 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
+dialog.modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 2rem);
+  max-height: min(90vh, calc(100% - 2rem));
+  max-height: min(90dvh, calc(100dvh - 2rem));
+  color: inherit;
+  overscroll-behavior: contain;
+}
+
+:where(dialog.modal)::backdrop {
+  @apply bg-slate-950/80 backdrop-blur-md;
+}
+
 @layer utilities {
   .crisp-img {
     -webkit-font-smoothing: antialiased;

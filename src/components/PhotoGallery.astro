@@ -1,0 +1,43 @@
+---
+interface Props {
+    images: string[];
+    title: string;
+}
+
+const { images, title } = Astro.props;
+---
+
+<div class="space-y-4" data-photo-gallery={JSON.stringify(images)} role="group" aria-label={`${title} photo gallery`}>
+    <div class="relative group flex justify-center items-center bg-slate-950/40 p-4 rounded-2xl border border-slate-800/80">
+        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-2xl blur-lg opacity-30 group-hover:opacity-60 transition duration-500"></div>
+        <img src={images[0]} alt={title} loading="lazy" class="relative max-w-full max-h-[450px] w-auto h-auto object-contain rounded-xl border border-cyan-500/30 shadow-xl crisp-img">
+    </div>
+    <div class="flex items-center justify-between gap-1 bg-slate-950/60 px-2 sm:px-4 py-2 rounded-xl border border-slate-800/80 text-xs">
+        <button type="button" data-prev class="px-2 sm:px-3 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/30 transition cursor-pointer">
+            <i class="fa-solid fa-chevron-left mr-1" aria-hidden="true"></i> Prev
+        </button>
+        <span data-counter aria-live="polite" class="text-center text-slate-300 font-semibold font-poppins">Photo 1 of {images.length}</span>
+        <button type="button" data-next class="px-2 sm:px-3 py-1 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/30 transition cursor-pointer">
+            Next <i class="fa-solid fa-chevron-right ml-1" aria-hidden="true"></i>
+        </button>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll<HTMLElement>('[data-photo-gallery]').forEach((gallery) => {
+        const images: string[] = JSON.parse(gallery.dataset.photoGallery ?? '[]');
+        const image = gallery.querySelector('img');
+        const counter = gallery.querySelector('[data-counter]');
+        if (!image || !counter || images.length < 2) return;
+
+        let currentIndex = 0;
+        function changePhoto(offset: number) {
+            currentIndex = (currentIndex + offset + images.length) % images.length;
+            image.src = images[currentIndex];
+            counter.textContent = `Photo ${currentIndex + 1} of ${images.length}`;
+        }
+
+        gallery.querySelector('[data-prev]')?.addEventListener('click', () => changePhoto(-1));
+        gallery.querySelector('[data-next]')?.addEventListener('click', () => changePhoto(1));
+    });
+</script>
