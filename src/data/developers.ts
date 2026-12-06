@@ -18,19 +18,19 @@ export interface Developer {
 }
 
 export const developersData: Developer[] = [
-  {
-    id: "1",
-    name: "Sajjad Hosen Sakib",
-    session: "2024-2025",
-    avatar: "/images/shs.jpeg",
-    roll: "1202425010149",
-    rank: "Former President, CCPAC (2025-26)",
-    techStack: ["HTML5", "CSS3", "JavaScript"],
-    contributions: [
-      "Architected the original CCPAC web platform",
-      "Designed initial interactive UI components, modals",
-      "Set the standard for future developers"
-    ],
+  // {
+  //   id: "1",
+  //   name: "Sajjad Hosen Sakib",
+  //   session: "2024-2025",
+  //   avatar: "/images/shs.jpeg",
+  //   roll: "1202425010149",
+  //   rank: "Former President, CCPAC (2025-26)",
+  //   techStack: ["HTML5", "CSS3", "JavaScript"],
+  //   contributions: [
+  //     "Architected the original CCPAC web platform",
+  //     "Designed initial interactive UI components, modals",
+  //     "Set the standard for future developers"
+  //   ],
     // socials: [
     //   {
     //     platform: "Facebook",
@@ -44,9 +44,9 @@ export const developersData: Developer[] = [
     //   },
     // ],
     // featured: false,
-  },
+  // },
   {
-    id: "2",
+    id: "1",
     name: "Farhan Ahmad",
     avatar: "/images/f.jpeg",
     session: "2025-2026",
@@ -54,7 +54,7 @@ export const developersData: Developer[] = [
     rank: "Secretary of IT, CCPAC(2026-27)",
     techStack: ["Astro", "Tailwind CSS", "TypeScript", "JavaScript", "Node.js"],
     contributions: [
-      "Rebuilt the frontend architecture with a maintainable, scalable codebase",
+      "Built the architecture with a maintainable, scalable codebase",
       "Refactored legacy implementations while preserving functionality",
       "Implemented responsive, cross-browser compatible, production-ready interfaces",
     ],
